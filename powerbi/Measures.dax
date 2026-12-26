@@ -1,0 +1,11 @@
+Net payments = DIVIDE(SUM(Claims[Cents]), 100)
+
+Claim count = SUM(Claims[Rows in group])
+
+Mean payment = DIVIDE([Net payments], [Claim count])
+
+Zero payments = SUM(Claims[Zero rows])
+
+Negative payments = SUM(Claims[Negative rows])
+
+Zero or negative share = DIVIDE([Zero payments] + [Negative payments], [Claim count])

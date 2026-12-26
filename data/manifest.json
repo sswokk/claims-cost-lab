@@ -1,0 +1,41 @@
+{
+  "year": 2009,
+  "source_files": {
+    "https://www.cms.gov/research-statistics-data-and-systems/downloadable-public-use-files/synpufs/downloads/de1_0_2009_beneficiary_summary_file_sample_1.zip": "dff1853368d8279cd60efabd067ad518decd5f200475134e0b4d0408880bb379",
+    "https://www.cms.gov/research-statistics-data-and-systems/downloadable-public-use-files/synpufs/downloads/de1_0_2008_to_2010_inpatient_claims_sample_1.zip": "ac25124184d22863aff538607097d2d0c880d19f7d58f882f9d31129c492d893",
+    "https://www.cms.gov/research-statistics-data-and-systems/downloadable-public-use-files/synpufs/downloads/de1_0_2008_to_2010_outpatient_claims_sample_1.zip": "7c94a94c8c676511d0bbea2dae3e6511980bdb8e44003285a0619a7ef38f9495"
+  },
+  "flow": {
+    "Inpatient": {
+      "source": 66773,
+      "missing_start": 68,
+      "other_year": 41474,
+      "kept": 25231
+    },
+    "Outpatient": {
+      "source": 790790,
+      "missing_start": 11253,
+      "other_year": 457179,
+      "kept": 322358
+    }
+  },
+  "rows": {
+    "beneficiaries": 114538,
+    "providers": 6482,
+    "diagnoses": 10933,
+    "claims": 347589,
+    "claim_diagnoses": 1066988
+  },
+  "paid_cents": 33278260000,
+  "negative": 1071,
+  "zero": 12968,
+  "no_claims": 40492,
+  "missing_primary": 20,
+  "rows_sha256": {
+    "beneficiaries": "16c266bfa8f2f2cfae474319c4b0351827439453fddc39f3cc7465e3a1819cd6",
+    "providers": "e7652dd33647e4fe16f2511f8e50334b97e600d09e8dfee8e50144e6c6b755da",
+    "diagnoses": "53d8ebe9e8679a7e3fce40987a3c69ab275cebbce95a44d83a1918e5729e0a0d",
+    "claims": "8c3868867a49baf9745b69f86dd1ffb521be234dd425fe3663fb6aefa6f497be",
+    "claim_diagnoses": "daa294159c6038e3e2e39cb2c268e000591c13a1463dcb3d4da4612a6b072fee"
+  }
+}

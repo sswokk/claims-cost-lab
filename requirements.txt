@@ -1,0 +1,3 @@
+# pandas prepares the source data. The connector is only needed for the optional MySQL build.
+pandas==2.2.3
+mysql-connector-python==9.3.0

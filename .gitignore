@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+raw/
+work/
+.env
+.env.*
+*.db
+*.sqlite*
+*.building
+data/*.zip
+results/07_high_payments.csv
+.vscode/
+**/.pbi/
+*.pbix
+.DS_Store
+Thumbs.db

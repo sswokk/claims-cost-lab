@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claims Lab · Medicare payments</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#19243c;--secondary:#526077;--paper:#f5f6f9;--line:#dce1eb;--purple:#504cc9;--deep:#20254d;--orange:#f1aa57;--fog:#efeffc}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:white;border-bottom:1px solid var(--line)}.max,main,footer{max-width:1200px;margin:0 auto;padding:0 30px}.max,.brand,.row,.tabs,.actions,.legend,.split,.kpi,.controls,.twocol{display:flex;align-items:center;gap:12px}.max,.row,.split{justify-content:space-between}.max{min-height:70px}.brand{font-weight:720;font-size:20px;letter-spacing:-.6px;gap:10px}
+.tabs{align-self:stretch;gap:24px}.tabs button{color:var(--secondary);position:relative;font-size:14px;font-weight:600;padding:0 3px;height:100%;border:0;border-radius:0}
+.tabs button[aria-current=page]{color:var(--purple);box-shadow:0 -3px 0 var(--purple) inset}
+.source{font-size:12px;letter-spacing:.04em;color:var(--secondary)}.source:before{content:'';display:inline-block;width:7px;height:7px;background:#42816d;border-radius:50%;margin-right:8px;vertical-align:1px}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(36px,4.1vw,53px)/1.1 Georgia,serif;letter-spacing:-.048em;margin:6px 0 9px}h2{font-size:20px;line-height:1.3;letter-spacing:-.52px}h3{font-size:16px;letter-spacing:-.23px}
+.lead{padding:32px 0 23px}.lead>div:first-child{max-width:760px}.lead p{font-size:15px;color:var(--secondary)}
+.eyebrow{font-size:11px;color:var(--purple);font-weight:700;text-transform:uppercase;letter-spacing:1.6px}
+button,select{font:600 13px/1.4 'Segoe UI',Arial,sans-serif;cursor:pointer;padding:10px 14px;border:1px solid #cdd4e2;border-radius:8px;background:white;color:var(--ink)}
+button:hover,select:hover{border-color:#9391dd;background:#f4f3ff}button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #9294ef;outline-offset:3px}
+.primary{background:var(--purple);color:white;border:1px solid var(--purple)}.primary:hover{background:#3c36ad}.primary:disabled{opacity:.5;cursor:wait}
+.actions{align-self:center;gap:10px;flex-shrink:0}.actions label{font-size:12px;font-weight:600;color:var(--secondary)}.actions label span{display:block;margin-bottom:5px}
+.kpi{gap:0;align-items:stretch;background:white;border:1px solid var(--line);border-radius:14px;padding:20px 0;margin-bottom:16px}
+.kpi>div{flex:1;border-right:1px solid var(--line);padding:0 22px;min-width:0}.kpi>div:last-child{border:0}.kpi b{display:block;font-weight:610;font-size:clamp(23px,2.35vw,32px);letter-spacing:-1px;margin:2px 0 1px}
+.kpi h3{font-size:13px;color:var(--secondary);font-weight:600}.kpi small,small,.note{font-size:13px;color:var(--secondary);line-height:1.55}.note{display:block;margin-top:7px}
+.grid{display:grid;grid-template-columns:1.78fr 1fr;gap:16px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:23px 25px;min-width:0}
+.navy{background:var(--deep);color:white;border-color:var(--deep)}.navy .eyebrow{color:#bbbbfb}
+.navy p,.navy small{color:#d2d6f2}.navy p{line-height:1.53}.big{font:normal 63px/1.08 Georgia,serif;letter-spacing:-.06em;margin:11px 0 5px}
+.legend{font-size:13px;color:var(--secondary);gap:20px;margin:11px 0 0}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--purple);margin-right:7px}.legend span:last-child i{background:var(--orange)}
+.segment{display:flex;background:#f0f1f6;padding:3px;border-radius:8px}.segment button{color:var(--secondary);border:1px solid transparent;padding:5px 10px;font-size:12px;background:none;border-radius:6px}
+.segment button[aria-pressed=true]{background:white;border-color:var(--line);color:var(--ink);box-shadow:0 1px 3px #1e28500c}
+#plot{width:100%;height:229px;display:block;margin:5px 0 3px}#plot text{font:12px 'Segoe UI',Arial,sans-serif;fill:#54617a}#plot g{cursor:pointer}#plot g:hover{opacity:.77}
+#plot g:focus{outline:2px solid #736ae9;outline-offset:1px}
+.split{font-size:13px;margin-top:20px}.track{display:flex;height:13px;border-radius:4px;overflow:hidden;background:var(--orange);margin-top:8px}.track i{background:#9d9af8}
+.navy hr{margin:21px 0 13px;border:0;border-top:1px solid #ffffff36}.lower{margin-top:16px}
+.breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:15px 0}
+.breakdown>div{background:#f4f5f9;padding:13px 16px;border-radius:9px}.breakdown b{display:block;font-size:21px;letter-spacing:-.55px;font-weight:600;margin-bottom:2px}
+.breakdown div:last-child{background:#eaeafa;color:#39368d}.sub{color:var(--secondary);font-size:14px}.chips{margin-top:16px}
+table{font-size:13.5px;width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:right;padding:10px 12px;border-bottom:1px solid #e4e7ef}th{font-size:12px;background:#f3f4f9;color:#46526b;font-weight:600}
+td:first-child,th:first-child{text-align:left}tbody tr:hover{background:#f7f7ff}td:last-child,th:last-child{padding-right:12px}.scroller{overflow:auto;margin:14px 0 5px;max-height:415px}
+.twocol{display:grid;align-items:stretch;grid-template-columns:1fr 1fr;gap:16px}.card p+p,.card h2+p,.card h3+p{margin-top:9px}.block{display:block}.controls{flex-wrap:wrap;margin:14px 0}
+code,textarea,pre{font:13px/1.65 Consolas,'Liberation Mono',monospace}pre,textarea{background:#192039;color:#e1e8ff;padding:17px;border-radius:11px;border:0;display:block;width:100%;overflow:auto;tab-size:2}textarea{height:225px;resize:vertical}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 8px}
+select{max-width:100%}.prompt{padding:12px 14px;border-left:3px solid #6661d9;background:#f1f2ff;border-radius:0 8px 8px 0;margin:12px 0}
+.hint{color:#464286;font-weight:600;font-size:14px}.codebox{padding:10px 0}summary{cursor:pointer;font-weight:600}details{border-top:1px solid var(--line);padding:15px 0 4px;margin-top:10px}
+details p{margin-top:8px}.detail{background:#fff4de;padding:12px 14px;margin-top:13px;border-radius:9px;color:#754211}.links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:#4745a5;text-underline-offset:3px}
+footer{padding-top:21px;padding-bottom:34px;color:var(--secondary);font-size:12.5px}
+footer details{font-weight:400;font-size:12px}footer pre{font-size:11px}.keys{overflow-wrap:anywhere;font-size:12px;margin-bottom:9px;display:block;color:#555f77}
+@media(max-width:970px){.grid{grid-template-columns:1.45fr 1fr}.card{padding:18px}.max,main,footer{padding-left:18px;padding-right:18px}.kpi>div{padding:0 14px}.lead{flex-wrap:wrap}.source{display:none}.big{font-size:51px}.row{flex-wrap:wrap}.tabs{gap:18px}.kpi small{font-size:12px}}
+@media(max-width:760px){.grid,.twocol{grid-template-columns:1fr}.card{padding:17px}.tabs{height:44px;gap:14px;justify-content:space-between;width:100%}.tabs button{font-size:13px}.max{flex-direction:column;align-items:flex-start;gap:8px;padding-top:13px}.brand{font-size:19px}.lead{padding:22px 0 17px;gap:15px}.actions{gap:8px;flex-wrap:wrap}.kpi{display:grid;grid-template-columns:1fr 1fr;padding:0;gap:0}.kpi>div{padding:14px 12px}.kpi b{font-size:clamp(18px,4.6vw,24px);letter-spacing:-.6px}.kpi>div:nth-child(2){border:0}.kpi>div:nth-child(n+3){border-top:1px solid var(--line)}.kpi small{font-size:11px}.kpi h3{font-size:12px}.breakdown{grid-template-columns:1fr;gap:7px}.breakdown>div{display:flex;justify-content:space-between;align-items:center;gap:12px}.breakdown b{font-size:18px;margin:0}.actions select,.actions button{font-size:13px;padding:8px 10px}.max,main,footer{padding-left:13px;padding-right:13px}.grid,.twocol{gap:12px}#plot{height:185px}#plot text{font-size:10px}th,td{padding:9px;font-size:12px}h2{font-size:18px}h1{font-size:36px}textarea{font-size:13px;height:255px}.big{font-size:49px}.segment{max-width:100%}pre{font-size:12px}}
+</style></head>
+<body><header><div class="max">
+<div class="brand"><svg viewBox="0 0 34 34" width="32" height="32" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#504cc9"/><path fill="none" stroke-width="3.8" stroke="white" stroke-linecap="round" d="M9 24v-6m8 6V9m8 15V14"/><circle cx="9" cy="11" r="2.4" fill="#ffba5e"/></svg>Claims Lab</div>
+<nav class="tabs" aria-label="Sections"><button data-id="overview" aria-current="page">Overview</button><button data-id="practice">SQL practice</button><button data-id="checks">Data checks</button></nav>
+<div class="source">CMS synthetic data · 2009</div></div></header>
+<main>
+<section id="overview">
+<div class="row lead"><div><div class="eyebrow">Medicare &nbsp; / &nbsp; 2009 &nbsp; / &nbsp; Sample 1</div><h1>Where do claim payments go?</h1>
+<p>Compare inpatient and outpatient care by claim count and net payment.</p></div>
+<div class="actions"><select id="age" aria-label="Age reached in 2009"><option value="All">All age groups</option><option>Under 65</option><option>65-74</option><option>75-84</option><option>85+</option></select>
+<button class="primary" id="export">Export CSV ↓</button></div></div>
+<div id="metrics" class="kpi"></div>
+<div class="grid"><div class="card">
+<div class="row"><h2>Monthly breakdown</h2><div class="segment"><button aria-pressed="true" data-metric="amount">Payments</button><button aria-pressed="false" data-metric="count">Claims</button></div></div>
+<div class="legend"><span><i></i>Inpatient</span><span><i></i>Outpatient</span></div>
+<svg id="plot" role="group" aria-label="Monthly stacked bar chart, select a month for details"></svg>
+<small id="barCaption" aria-live="polite"></small>
+</div>
+<div class="card navy">
+<div class="eyebrow">Inpatient share</div><div id="share" class="big"></div><p id="contrast"></p>
+<div class="split"><span>Share of claims</span><b id="shareN"></b></div><div class="track"><i id="volBar"></i></div>
+<div class="split"><span>Share of net payments</span><b id="shareD"></b></div><div class="track"><i id="payBar"></i></div>
+<hr><small id="ratio"></small></div></div>
+<div class="card lower"><div class="row"><h2 id="why"></h2><select id="month" aria-label="Month for comparison"></select></div>
+<p id="changeText" class="note"></p>
+<div class="breakdown" id="drivers"></div><p class="sub" id="explain"></p>
+<details><summary>How were the two effects calculated?</summary><p class="sub">Total payment equals claim count times mean payment. First hold the previous mean fixed and change the claim count. Then use the current count to calculate the effect of the new mean. These two effects add to the total change. A shift in the care mix can change the average. This calculation cannot identify the cause.</p></details>
+</div>
+<div class="card lower"><div class="row"><h2>Annual totals by care setting</h2><small id="filterNote"></small></div><div class="scroller" id="groupTable"></div><small>Net payments include zero and negative amounts. The age group uses the age reached during 2009.</small></div>
+</section>
+<section id="practice" hidden>
+<div class="lead"><div class="eyebrow">Practice &nbsp; / &nbsp; Local SQLite</div><h1>Reproduce the numbers.</h1><p>Edit and run SQL against the 96 summary rows behind the dashboard. Each run starts with a fresh copy.</p></div>
+<div class="card"><div class="row"><h2>SQL workbench</h2><select id="exercise" aria-label="Practice question"><option>1 · Payment by setting</option><option>2 · Monthly change</option><option>3 · Rank age groups</option><option>4 · Check the denominator</option></select></div>
+<div class="prompt" id="question"></div>
+<code class="keys">monthly(service_month, care_type, age_band, claim_count, paid_cents, negative_count, zero_count)</code>
+<textarea id="editor" spellcheck="false" aria-label="SQL editor"></textarea>
+<div class="controls"><button id="run" class="primary">Run SQL</button><button id="reset">Reset query</button><button id="answer">Show solution</button><small>Ctrl + Enter to run</small></div>
+<div id="status" class="hint" role="status"></div><div class="scroller" id="response"></div>
+<p class="note">The browser exercises use the full-year summary for all ages. The 12 queries below use the five detailed tables in the ZIP.</p>
+</div>
+<div class="card lower"><div class="row"><h2>Full project queries</h2><select id="query" aria-label="Choose query"></select></div><pre id="code"></pre><div class="controls"><button id="getSql">Download SQL ↓</button><span class="sub" id="preview"></span></div>
+<div id="result" class="scroller"></div>
+</div></section>
+<section id="checks" hidden>
+<div class="lead"><div class="eyebrow">Validation &nbsp; / &nbsp; Join audit</div><h1>Can one claim get counted twice?</h1>
+<p>A claim can have up to ten diagnosis positions. A join to all positions repeats its payment for every matching diagnosis.</p></div>
+<div class="card"><h2>Same claims, three totals</h2><div id="audit" class="scroller"></div>
+<div class="detail" id="mistake"></div>
+<pre>SELECT SUM(c.paid_cents) / 100.0 AS net_usd
+FROM claims c
+LEFT JOIN claim_diagnoses d
+  ON c.claim_id = d.claim_id AND d.slot = 1</pre>
+<p class="sub">The pair of claim ID and diagnosis position is unique. Matching only position 1 keeps one row per claim. Keeping the condition in ON also preserves the 20 claims without a first diagnosis. SUM(DISTINCT paid_cents) would wrongly merge separate claims with equal amounts.</p></div>
+<div class="twocol lower">
+<div class="card"><h2>What entered the analysis?</h2><div class="scroller" id="flow"></div><p class="note">The source contains multiple years. We used claim start dates in 2009 and the corresponding annual beneficiary roster. All dollar amounts refer to the claim payment field.</p></div>
+<div class="card"><h2>What did the checks find?</h2><div class="scroller" id="qa"></div><p class="note">Review flags identify positive payments above three times the mean within a care setting and first diagnosis, with at least 30 positive claims. This exploratory rule cannot establish fraud.</p></div>
+</div>
+<div class="card lower"><h2>Interview practice</h2>
+<details><summary>Why keep zero and negative payments?</summary><p>Removing them changes the target from net payments across all claims to payments on positive claims only. The amount alone does not explain why a payment is nonpositive.</p></details>
+<details><summary>What does a member without claims mean?</summary><p>There is no inpatient or outpatient claim starting in 2009 in the selected files. Other services, including prescription claims, fall outside this analysis.</p></details>
+<details><summary>Why is an average of monthly averages usually wrong?</summary><p>Months have different claim counts. Divide the total payment across all months by the total number of claims. This weights each claim equally.</p></details>
+<details><summary>What would you say about real healthcare spending?</summary><p>This sample is synthetic. It supports a demonstration of SQL and payment accounting. It cannot establish actual costs, provider behaviour or patient outcomes.</p></details></div>
+</section>
+</main><footer><div class="links"><span>Source · <a href="https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf/de10-sample-1">CMS DE-SynPUF, Sample 1</a> · Synthetic records for learning</span><span>Currency USD · Claim start year 2009</span></div>
+<details><summary>Open-source license</summary><pre id="lic"></pre></details></footer>
+<script>
+const D=__PAYLOAD__, engine=__ENGINE__, wasm=__WASM__;
+const $=id=>document.getElementById(id),say=(id,s)=>$(id).textContent=s;
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const usd=(v,d=0)=>(v<0?'−':'')+'$'+fmt(Math.abs(v),d),per=v=>fmt(100*v,2)+'%';
+const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+function table(id,keys,rows){
+ const el=document.createElement('table');const tr=el.createTHead().insertRow();
+ keys.forEach(k=>{const th=document.createElement('th');th.textContent=k;th.scope='col';tr.append(th)});
+ const tb=el.createTBody();
+ rows.forEach(row=>{const line=tb.insertRow();row.forEach(x=>{line.insertCell().textContent=x===null||x===''?'—':x})});
+ $(id).replaceChildren(el)
+}
+function download(name,text,mime){
+ const url=URL.createObjectURL(new Blob([text],{type:mime})),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+document.querySelectorAll('[data-id]').forEach(btn=>btn.onclick=()=>{
+ document.querySelectorAll('[data-id]').forEach(b=>b===btn?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==btn.dataset.id);
+ draw();
+});
+say('lic',__LICENSE__);
+let metric='amount',active=2,periods=[],rows=[];
+months.forEach((m,i)=>$('month').add(new Option(m+' 2009',String(i))));
+$('month').value=String(active);
+function total(data){
+ const sum=i=>data.reduce((s,r)=>s+r[i],0);
+ let count=sum(3),amount=sum(4)/100;
+ return {count,amount,avg:amount/count,neg:sum(5),zero:sum(6)}
+}
+function stats(){
+ const age=$('age').value;
+ rows=D.cube.filter(r=>age==='All'||r[2]===age);
+ const byType=(a,k)=>total(a.filter(r=>r[1]===k));
+ periods=months.map((month,i)=>{
+   const values=rows.filter(r=>Number(r[0].slice(-2))===i+1);
+   return {month,all:total(values),ip:byType(values,'Inpatient'),op:byType(values,'Outpatient')};
+ });
+ const a=total(rows),ip=byType(rows,'Inpatient'),op=byType(rows,'Outpatient');
+ const kpis=[['Net payments',usd(a.amount),'Full calendar year'],['Total claims',fmt(a.count),'Inpatient and outpatient'],['Mean payment',usd(a.avg,2),'Per included claim'],['Nonpositive claims',fmt(a.zero+a.neg),fmt(a.zero)+' zero · '+fmt(a.neg)+' negative']];
+ $('metrics').innerHTML=kpis.map(([k,v,c])=>'<div><h3>'+k+'</h3><b>'+v+'</b><small>'+c+'</small></div>').join('');
+ const n=per(ip.count/a.count),d=per(ip.amount/a.amount);
+ say('share',d);say('contrast','of net payments went to inpatient care, which made up '+n+' of claims.');
+ say('shareN',n);say('shareD',d);$('volBar').style.width=n;$('payBar').style.width=d;
+ say('ratio','Average inpatient payment was '+fmt(ip.avg/op.avg,1)+'× the outpatient average ('+usd(ip.avg,2)+' vs '+usd(op.avg,2)+').');
+ say('filterNote',age==='All'?'All age groups':age);
+ table('groupTable',['Setting','Claims','Net payments','Mean payment','Zero','Negative'],
+ [ip,op,a].map((v,i)=>[['Inpatient','Outpatient','Total'][i],fmt(v.count),usd(v.amount),usd(v.avg,2),fmt(v.zero),fmt(v.neg)]));
+ monthChange(active)
+}
+function monthChange(i){
+ active=i;$('month').value=String(i);draw();
+ const {month,all,ip,op}=periods[i],text=metric==='amount'?usd:fmt;
+ say('barCaption',month+' · '+text(ip[metric])+' inpatient + '+text(op[metric])+' outpatient = '+text(all[metric])+(metric==='count'?' claims':''));
+ say('why',i?months[i-1]+' to '+month+' · What changed?':'January · Starting point');
+ if(!i){
+   say('changeText','January is the first month in this extract.');$('drivers').replaceChildren();
+   say('explain','Choose February or later to compare consecutive months.');return
+ }
+ const prev=periods[i-1].all,delta=all.amount-prev.amount,volume=(all.count-prev.count)*prev.avg,mean=delta-volume;
+ const sign=v=>v>0?'+':'';
+ say('changeText',fmt(prev.count)+' → '+fmt(all.count)+' claims. Mean payment moved from '+usd(prev.avg,2)+' to '+usd(all.avg,2)+'.');
+ $('drivers').innerHTML=[['Claim volume effect',volume],['Mean payment effect',mean],['Net change',delta]].map(([k,v])=>'<div><small>'+k+'</small><b>'+sign(v)+usd(v,2)+'</b></div>').join('');
+ say('explain','Net payments '+(delta>=0?'rose':'fell')+' by '+per(Math.abs(delta)/prev.amount)+'. The larger effect came from '+(Math.abs(volume)>Math.abs(mean)?'the change in claim count.':'the change in mean payment per claim.'));
+}
+function draw(){
+ const svg=$('plot'),w=svg.clientWidth,h=svg.clientHeight;if(!w||!periods.length)return;
+ const mini=w<500,l=mini?40:51,b=h-29,r=6,t=16,step=(w-l-r)/12,bw=step*.64;
+ const max=Math.max(...periods.map(p=>p.all[metric]));
+ const unit=10**(Math.floor(Math.log10(max))-1), top=Math.ceil(max/4/unit)*unit*4;
+ const y=z=>b-(b-t)*z/top;
+ const label=z=>metric==='amount'?'$'+fmt(z/1e6,z%1e6===0?0:1)+'m':fmt(z/1000,z%1000===0?0:1)+'k';
+ let s='';
+ for(let i=0;i<=4;i++){const q=i*top/4;
+   s+='<path d="M'+l+' '+y(q)+'H'+(w-r)+'" stroke="#e1e5ed"/><text x="'+(l-7)+'" text-anchor="end" y="'+(y(q)+4)+'">'+(q===0?'0':label(q))+'</text>'
+ }
+ periods.forEach((v,i)=>{
+   const x=l+step*(i+.5),v1=v.ip[metric],v2=v.op[metric],z=v1+v2;
+   const title=v.month+' · '+(metric==='amount'?usd(z):fmt(z)+' claims');
+   s+='<g role="button" tabindex="0" aria-label="'+title+'" data-index="'+i+'" aria-pressed="'+(active===i)+'"><title>'+title+'</title>';
+   s+='<rect x="'+(x-step/2)+'" y="0" width="'+step+'" height="'+h+'" fill="transparent"/>';
+   if(i===active)s+='<rect x="'+(x-bw/2-3)+'" y="'+(y(z)-4)+'" width="'+(bw+6)+'" height="'+(b-y(z)+7)+'" rx="4" fill="#ebeafe" stroke="#9996dc"/>';
+   s+='<rect x="'+(x-bw/2)+'" y="'+y(v1)+'" width="'+bw+'" height="'+(b-y(v1))+'" fill="#504cc9"/>';
+   s+='<rect x="'+(x-bw/2)+'" y="'+y(z)+'" width="'+bw+'" height="'+(y(v1)-y(z))+'" fill="#f1aa57"/>';
+   s+='<text text-anchor="middle" x="'+x+'" y="'+(b+20)+'" style="'+(active===i?'font-weight:bold;fill:#4033bb':'')+'">'+(mini?v.month.slice(0,1):v.month)+'</text></g>'
+ });
+ svg.innerHTML=s;
+ svg.querySelectorAll('g').forEach(g=>{const i=+g.dataset.index;g.onclick=()=>monthChange(i);g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();monthChange(i);svg.querySelectorAll('g')[i].focus()}}})
+}
+$('age').onchange=stats;$('month').onchange=e=>monthChange(+e.target.value);
+window.addEventListener('resize',draw);
+document.querySelectorAll('[data-metric]').forEach(b=>b.onclick=()=>{metric=b.dataset.metric;document.querySelectorAll('[data-metric]').forEach(c=>c.setAttribute('aria-pressed',String(b===c)));monthChange(active)});
+$('export').onclick=()=>download('claims-'+$('age').value.replace(' ','-')+'.csv',[D.queries[10].header,...rows].map(r=>r.join(',')).join('\r\n'),'text/csv');
+stats();
+D.queries.forEach((q,i)=>$('query').add(new Option((i+1)+' · '+q.title,i)));
+function query(){
+ const q=D.queries[+$('query').value];say('code',q.sql.trim());
+ say('preview','Showing '+q.preview.length+' of '+fmt(q.size)+' result rows'+(q===D.queries[6]?' · Claim IDs shortened':''));
+ table('result',q.header,q.preview);
+}
+$('query').onchange=query;query();
+$('getSql').onclick=()=>download('query-'+(+$('query').value+1)+'.sql',D.queries[+$('query').value].sql,'text/plain');
+const audit=D.queries[11].preview;
+table('audit',['Join method','Rows','Net payments'],audit.map(r=>[r[0],fmt(r[1]),usd(r[2])]));
+say('mistake','Joining every diagnosis inflates the total by a factor of '+fmt(audit[2][2]/audit[0][2],2)+'. The correct total is '+usd(audit[0][2])+'.');
+table('flow',['Setting','Raw rows','No start date','Other years','Included'],Object.entries(D.meta.flow).map(([k,v])=>[k,...[v.source,v.missing_start,v.other_year,v.kept].map(x=>fmt(x))]));
+table('qa',['Check','Count'],[['Members on the roster',fmt(D.meta.rows.beneficiaries)],['Members without an included claim',fmt(D.meta.no_claims)],['Claims without a first diagnosis',fmt(D.meta.missing_primary)],['Duplicate candidate groups',D.queries[9].preview[0][0]],['High payments flagged for review',fmt(D.queries[6].size)]]);
+const problems=[
+['Find the net payment and claim count for each setting. Then calculate each setting’s percentage of net payments.',
+'SELECT care_type,\n       SUM(claim_count) AS claims,\n       SUM(paid_cents) / 100.0 AS net_usd\nFROM monthly\nGROUP BY care_type\nORDER BY net_usd DESC;',
+'SELECT care_type, SUM(claim_count) AS claims,\n       SUM(paid_cents) / 100.0 AS net_usd,\n       ROUND(100.0 * SUM(paid_cents) /\n         SUM(SUM(paid_cents)) OVER (), 2) AS pct_net\nFROM monthly\nGROUP BY care_type\nORDER BY net_usd DESC;'],
+['Which month had the biggest increase in net payments? Use LAG to get the previous month.',
+'SELECT service_month, SUM(paid_cents)/100.0 AS net_usd\nFROM monthly\nGROUP BY service_month;',
+'WITH totals AS (\n  SELECT service_month, SUM(paid_cents)/100.0 AS net_usd\n  FROM monthly GROUP BY service_month\n)\nSELECT service_month, net_usd,\n       net_usd - LAG(net_usd) OVER (ORDER BY service_month) AS change_usd\nFROM totals ORDER BY change_usd DESC;'],
+['Rank age groups by total claim payments within each care setting.',
+'SELECT care_type, age_band, SUM(paid_cents)/100.0 AS net_usd\nFROM monthly GROUP BY care_type, age_band;',
+'SELECT care_type, age_band, SUM(paid_cents)/100.0 AS net_usd,\n       DENSE_RANK() OVER (PARTITION BY care_type\n          ORDER BY SUM(paid_cents) DESC) AS payment_rank\nFROM monthly GROUP BY care_type, age_band\nORDER BY care_type, payment_rank;'],
+['COUNT(*) returns 96 here. Explain why, then calculate the number of actual claims and the mean payment across them.',
+'SELECT COUNT(*) AS summary_rows FROM monthly;',
+'SELECT COUNT(*) AS summary_rows,\n       SUM(claim_count) AS actual_claims,\n       ROUND(SUM(paid_cents)/100.0/SUM(claim_count),2) AS mean_usd\nFROM monthly;']
+];
+
+function setupQuestion(solution=false){
+ const p=problems[$('exercise').selectedIndex];say('question',p[0]);$('editor').value=p[solution?2:1];
+ say('status','');$('response').replaceChildren()
+}
+$('exercise').onchange=()=>setupQuestion();$('reset').onclick=()=>setupQuestion();$('answer').onclick=()=>setupQuestion(true);
+setupQuestion();
+function sandbox(){
+ self.onmessage=async function(e){
+  try{
+    const SQL=await initSqlJs({wasmBinary:Uint8Array.from(atob(e.data.wasm),c=>c.charCodeAt(0))});
+    const db=new SQL.Database();
+    db.run('CREATE TABLE monthly(service_month TEXT, care_type TEXT, age_band TEXT, claim_count INTEGER, paid_cents INTEGER, negative_count INTEGER, zero_count INTEGER)');
+    const insert=db.prepare('INSERT INTO monthly VALUES (?,?,?,?,?,?,?)');
+    for(const row of e.data.cube)insert.run(row);
+    insert.free();db.run('PRAGMA query_only=ON');
+    const s=db.prepare(e.data.sql);const cols=s.getColumnNames(),results=[];
+    while(results.length<100 && s.step())results.push(s.get());
+    const more=results.length===100 && s.step();
+    s.free();db.close();self.postMessage({cols,results,more})
+  }catch(err){self.postMessage({error:err.message})}
+ }
+}
+function run(){
+ const sql=$('editor').value.trim();
+ if(!/^(?:SELECT|WITH)\b/i.test(sql)){say('status','Start your query with SELECT or WITH.');return}
+ $('response').replaceChildren();say('status','Running locally…');$('run').disabled=true;
+ const url=URL.createObjectURL(new Blob([engine,'\n(',sandbox.toString(),')()'],{type:'application/javascript'}));
+ let worker,timer;
+ function end(msg){if(worker)worker.terminate();URL.revokeObjectURL(url);clearTimeout(timer);$('run').disabled=false;say('status',msg)}
+ try{
+  worker=new Worker(url);
+  timer=setTimeout(()=>end('Time limit reached. Try a smaller query.'),8000);
+  worker.onerror=()=>end('Open the downloaded HTML file in a modern desktop browser for SQL practice.');
+  worker.onmessage=e=>{
+   const d=e.data;
+   if(d.error){end(d.error);return}
+   table('response',d.cols,d.results);
+   end(d.more?'First 100 rows':d.results.length+' row'+(d.results.length===1?'':'s')+' returned')
+  };
+  worker.postMessage({sql,cube:D.cube,wasm})
+ }catch(e){end(e.message)}
+}
+$('editor').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!$('run').disabled)run()};$('run').onclick=run;
+</script></body></html>
