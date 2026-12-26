@@ -1,3 +1,7 @@
 * text=auto eol=lf
 *.wasm binary
 *.png binary
+
+# Count SQL source and exclude only generated dashboard reports from GitHub statistics.
+*.sql linguist-language=SQL linguist-detectable=true
+/docs/index.html linguist-generated=true
